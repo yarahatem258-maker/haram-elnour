@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هرم النور بالواقع المعزز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#0D1B3E; --night2:#26205E; --gold:#F4B942; --cyan:#22D3EE; --ink:#FFFFFF; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Cairo", Tahoma, Arial, sans-serif; color:var(--ink);
+         background:linear-gradient(170deg, var(--night) 0%, var(--night2) 65%, #6B2F5E 100%); overflow:hidden; }
+  header { position:absolute; inset:0 0 auto 0; padding:18px 20px 0; text-align:center; z-index:2; pointer-events:none; }
+  .tag { display:inline-block; background:var(--gold); color:var(--night); font-weight:700; font-size:14px; padding:4px 14px; border-radius:99px; }
+  h1 { margin:8px 0 2px; font-size:clamp(30px, 7vw, 46px); font-weight:900; line-height:1.1; }
+  .sub { margin:0; color:var(--cyan); font-size:16px; font-weight:700; }
+  model-viewer { width:100%; height:100%; --poster-color:transparent; background:transparent; }
+  .hotspot { background:rgba(13,27,62,.88); color:#fff; border:1.5px solid var(--cyan); border-radius:12px;
+             padding:4px 10px; font:700 13px/1.4 "Cairo", Arial, sans-serif; white-space:nowrap; transform:translateY(-8px); }
+  .hotspot.gold { border-color:var(--gold); }
+  .ar-btn { position:absolute; bottom:86px; left:50%; transform:translateX(-50%); z-index:3;
+            background:var(--gold); color:var(--night); border:0; border-radius:99px; padding:14px 26px;
+            font:900 18px "Cairo", Arial, sans-serif; box-shadow:0 8px 24px rgba(0,0,0,.35); cursor:pointer; }
+  .ar-btn:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+  footer { position:absolute; inset:auto 0 0 0; padding:0 18px 16px; text-align:center; font-size:14px; line-height:1.6; z-index:2; }
+  #note { color:#FFE7A8; }
+  .hint { opacity:.85; }
+  @media (prefers-reduced-motion: reduce) { .ar-btn { transition:none; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">مصر 2050 · اختراع من المستقبل</span>
+  <h1>هرم النور</h1>
+  <p class="sub">لف المجسم بصباعك… أو حطّه على الترابيزة قدامك</p>
+</header>
+
+<model-viewer id="mv" src="haram.glb" alt="مجسم 3D لهرم النور: قمر صناعي شمسي بيبعت شعاع طاقة لهرم في الصحرا"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+  autoplay animation-name="loop" shadow-intensity="1" shadow-softness="0.8" exposure="0.95" tone-mapping="neutral"
+  camera-orbit="35deg 72deg 1.1m" min-camera-orbit="auto auto 0.5m" max-camera-orbit="auto auto 2m" field-of-view="32deg">
+  <button class="hotspot" slot="hotspot-sat" data-position="0 0.47 0" data-normal="0 1 0">قمر صناعي شمسي</button>
+  <button class="hotspot" slot="hotspot-beam" data-position="0.03 0.3 0" data-normal="1 0 0">شعاع ميكروويف</button>
+  <button class="hotspot gold" slot="hotspot-pyr" data-position="0.07 0.08 0.07" data-normal="0 0 1">الهرم المستقبِل</button>
+  <button class="hotspot gold" slot="hotspot-city" data-position="0.2 0.11 -0.12" data-normal="0 1 0">المدينة بتنوّر</button>
+  <button class="ar-btn" slot="ar-button">شوفه في أوضتك (AR)</button>
+</model-viewer>
+
+<footer>
+  <div class="hint">بعد ما تدوس الزرار: وجّه الكاميرا على الترابيزة أو الأرض وحرّك الموبايل شوية لحد ما المجسم يظهر.</div>
+  <div id="note" hidden>موبايلك مش بيدعم الواقع المعزز، بس تقدر تلف المجسم وتقرّب بصباعك.</div>
+</footer>
+
+<script type="module" src="model-viewer.min.js"></script>
+<script>
+{
+  const mv = document.getElementById('mv');
+  const note = document.getElementById('note');
+  mv.addEventListener('load', () => {
+    if (!mv.canActivateAR) note.hidden = false;
+  });
+  mv.addEventListener('ar-status', (e) => {
+    if (e.detail.status === 'failed') note.hidden = false;
+  });
+}
+</script>
+</body>
+</html>
